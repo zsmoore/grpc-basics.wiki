@@ -88,6 +88,7 @@ This allows us to get the text input via `controller.text`.
 Lastly, we need to fill out our onPressed function.  
 To do this we first need to get a connection to our GRPC server.  
 The Dart GRPC library provides us with a `ClientChannel` class which we configure with our local IP and server port.  
+To get the IP run `ifconfig` locally and search for your `en0` value. 
 ```
 ClientChannel channel = ClientChannel(
                         "XXXX",
