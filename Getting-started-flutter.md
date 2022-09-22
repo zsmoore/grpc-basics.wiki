@@ -19,7 +19,7 @@ Once we have that up and running, simply create or open one and run `flutter run
 Let's rip out most of the sample code and have a simple page that says has a textInput and button
   
 We can have our code look as follows:
-```
+```dart
 import 'package:flutter/material.dart';
 
 void main() {
