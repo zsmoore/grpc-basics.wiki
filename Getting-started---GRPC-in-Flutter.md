@@ -31,7 +31,7 @@ To do this we need to create a `StatefulWidget`.
 In flutter a StatefulWidget allows your render to change based on state changes.  
   
 We want to display text so we make a `Controller` StatefulWidget which in it has a `TextState` class
-```
+```dart
 class Controller extends StatefulWidget {
   const Controller({Key? key}) : super(key: key);
 
@@ -42,7 +42,7 @@ class Controller extends StatefulWidget {
 
 In our TextState class we add a variable for the `textToDisplay` as well as a function to change the state, which calls the `setState` function.  
   
-```
+```dart
 class TextState extends State {
   String textToDisplay = "None";
   changeText(String text) {
@@ -54,7 +54,7 @@ class TextState extends State {
   
 Now, we can shift our UI pieces into this Widget's build function.  
   
-```
+```dart
 @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,7 +78,7 @@ In order to listen to the text input's text we need a `TextEditingController` wh
 `var controller = TextEditingController();`  
   
 Then we pass this to the textField  
-```
+```dart
 TextField(
               controller: controller,
 ```  
@@ -89,7 +89,7 @@ Lastly, we need to fill out our onPressed function.
 To do this we first need to get a connection to our GRPC server.  
 The Dart GRPC library provides us with a `ClientChannel` class which we configure with our local IP and server port.  
 To get the IP run `ifconfig` locally and search for your `en0` value. 
-```
+```dart
 ClientChannel channel = ClientChannel(
                         "XXXX",
                         port: 50051,
@@ -105,7 +105,7 @@ Then we create our `HelloClient` interface by passing in that channel.
   
 In order to call the service, we need to create our input message object, using the generated bindings and the text from our controller.  
   
-```
+```dart
 Input input = Input.create();
 input.input = controller.text;
 ```  
@@ -128,7 +128,7 @@ Now, when we try it out we can enter text into the text box, press our button, a
 Just like that we are hitting a server just like if we were calling any function!  
   
 Full completed app looks as so  
-```
+```dart
 import 'package:example_grpc/hello.pbgrpc.dart';
 import 'package:flutter/material.dart';
 import 'package:grpc/grpc.dart';
