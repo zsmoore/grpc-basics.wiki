@@ -36,7 +36,7 @@ These are used by the protobuf serialization to map field names to binary.
 These must be unique and if one is removed, we cannot use the same number for the field or we will break our serialization over the wire.  
   
 Next we want to define our output which is very similar.
-```
+```proto
 message Output {
   string output = 1;
 }
@@ -48,7 +48,7 @@ Lastly, we want to define our service.
   
 We do so by creating a Hello service with a simple method called Echo which takes in our input and returns an output.  
   
-```
+```proto
 service Hello {
   rpc Echo (Input) returns (Output) {}
 }
