@@ -30,7 +30,7 @@ Inside `server/` create a file called `server.go`.
   
 Let's do a little of copy and paste.
 First add
-```
+```go
 package main
 
 import (
@@ -55,7 +55,7 @@ type server struct {
 ```
 
 Then a main as follows
-```
+```go
 
 func main() {
 	flag.Parse()
@@ -77,7 +77,7 @@ This is just doing some bootstrapping of setting up a server which listens on ou
 The main part is now to add our function to our server.  
   
 Next let's add a stub for our service's function
-```
+```go
 func (s *server) Echo(ctx context.Context, in *pb.Input) (*pb.Output, error) {
 
 }
@@ -99,7 +99,7 @@ We can setup a simple go client in order to do so.
   
 We can do a simple copy paste here.  
   
-```
+```go
 package main
 
 import (
