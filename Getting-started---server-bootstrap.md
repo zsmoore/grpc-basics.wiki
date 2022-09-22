@@ -18,7 +18,7 @@ Next we will create a simple hello world file to make sure our environment is se
   
 Open up VSCode and create a file `hello.go`  
 We add  
-```
+```go
 package main
 
 import "fmt"
