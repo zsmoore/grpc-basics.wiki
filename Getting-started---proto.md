@@ -23,7 +23,7 @@ Messages can be though of like our API models.  Which have fields within them an
 Let's start with defining our input and output.  
 We want to take in an input string and send back an input string.  
 We can start with:
-```
+```proto
 message InputRequest {
   string input = 1;
 }
